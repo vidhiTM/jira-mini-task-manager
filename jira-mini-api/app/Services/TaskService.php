@@ -9,7 +9,7 @@ class TaskService
 {
     public function getAll(Request $request)
     {
-        $query = Task::with(['project', 'comments', 'assignedUser'])->latest();
+        $query = Task::with(['project', 'comments', 'assignedUser', 'attachments'])->latest();
 
         if ($request->has('status')) {
             $query->where('status', $request->status);
